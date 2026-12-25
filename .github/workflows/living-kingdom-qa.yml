@@ -1,0 +1,28 @@
+name: Living Kingdom QA
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: npm install --no-save @napi-rs/canvas playwright
+      - name: Check JavaScript syntax
+        run: |
+          for script in js/*.js tests/*.cjs; do node --check "$script"; done
+      - name: Native simulation and Canvas test
+        run: node tests/smoke.cjs
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Real browser smoke test
+        run: node tests/browser.cjs
