@@ -40,7 +40,10 @@ function grounded(a,key,index,x,y,w,h=null){
  sprite(a,key,index,x-w/2,y-h,w,h);return h;
 }
 function shadow(a,x,y,w,h,alpha=.22){
- a.save();a.fillStyle='rgba(24,26,17,'+alpha+')';a.beginPath();a.ellipse(x,y,w,h,0,0,Math.PI*2);a.fill();a.restore();
+ a.save();a.translate(x,y);a.scale(w,h);
+ const contact=a.createRadialGradient(0,0,.12,0,0,1);
+ contact.addColorStop(0,'rgba(24,26,17,'+Math.min(.65,alpha*1.6)+')');contact.addColorStop(.55,'rgba(24,26,17,'+alpha+')');contact.addColorStop(1,'rgba(24,26,17,0)');
+ a.fillStyle=contact;a.fillRect(-1,-1,2,2);a.restore();
 }
 function diamondPath(a,x,y,w=61){
  a.beginPath();a.moveTo(x-w,y);a.lineTo(x,y-w/2);a.lineTo(x+w,y);a.lineTo(x,y+w/2);a.closePath();
@@ -166,7 +169,10 @@ building=function(b){
  const k=b[2],e=spec(b);
  if(!e)return classic.building(b);
  const [key,index,width,flip]=e,[x,y]=xy(b),r=M[key][index],h=width*r[3]/r[2],bottom=19;
- g.save();g.translate(x,y);shadow(g,4,8,width*.40,12,.18);
+ g.save();g.translate(x,y);
+ const night=darkness(),angle=(s.day%32)/32*Math.PI*2;
+ if(night<.7)shadow(g,Math.cos(angle)*width*.24,8+Math.sin(angle)*12,width*.62,15,.18*(1-night));
+ shadow(g,4,8,width*.40,12,.23);
  g.scale(flip,1);
  grounded(g,key,index,0,bottom,width,h);
  if(k===4)rotor('mill',1,3,bottom-h*.50,94,sails115(b[0],b[1]));
