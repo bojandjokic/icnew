@@ -71,7 +71,15 @@ function tileMaterial(kind,variant,stage){
   const p=(y*124+x)*4;if(!pixels[p+3])continue;
   const u=(x-62)/2+y,v=y-(x-62)/2;
   const n=.55*noise(u/19,v/19)+.28*noise(u/7,v/7)+.12*noise(u/2.5,v/2.5)+.05*hash(x,y);
-  const strength=[.22,.26,.09,.12][kind],factor=1+(n-.5)*strength;
+  const strength=[.22,.26,.09,.12][kind];
+  // Height-derived normal and material roughness; baked directional response.
+  const h=(u,v)=>.65*noise(u/7,v/7)+.35*noise(u/2.5,v/2.5);
+  const dx=(h(u+1,v)-h(u-1,v))*1.6,dy=(h(u,v+1)-h(u,v-1))*1.6;
+  const inv=1/Math.sqrt(1+dx*dx+dy*dy);
+  const diffuse=(.45*dx+.35*dy+.82)*inv;
+  const rough=[.88,.76,.22,.65][kind];
+  const spec=Math.pow(Math.max(0,(.22*dx+.17*dy+.96)*inv),8+48*(1-rough))*(1-rough)*.12;
+  const factor=1+(n-.5)*strength+(diffuse-.82)*.20+spec;
   for(let k=0;k<3;k++)pixels[p+k]=Math.round(pixels[p+k]*factor);
  }
  a.putImageData(data,0,0);
