@@ -121,6 +121,7 @@ function spec(b){
  if(k===0){const style=residence92(b[0],b[1],b);return ['buildings',style.straw?4:0,e[2]*style.scale,style.side];}
  return [...e,1];
 }
+window.LKSpec=spec;
 // Sprite-specific entrances: normalized pixel bounds of the actual painted
 // opening (left/right jamb, left/right sill, height, arch, paired, animated).
 // Shops with open counters, yards and wells have an approach anchor, not a fake door.
