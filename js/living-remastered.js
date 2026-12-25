@@ -62,7 +62,20 @@ function tileMaterial(kind,variant,stage){
   a.fillStyle=stage===2?'rgba(173,126,43,.19)':stage===1?'rgba(146,131,52,.10)':'rgba(78,120,41,.055)';
   a.fillRect(0,0,124,64);
  }else if(kind===2){a.fillStyle='rgba(23,102,113,.19)';a.fillRect(0,0,124,64);}
- a.restore();tileCache.set(key,pad);return pad;
+ a.restore();
+ // Deterministic, tile-local fractal detail, baked once into the existing atlas cache.
+ const data=a.getImageData(0,0,124,64), pixels=data.data;
+ const hash=(x,y)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(variant+kind*19,1274126177);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;};
+ const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return (hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v;};
+ for(let y=0;y<64;y++)for(let x=0;x<124;x++){
+  const p=(y*124+x)*4;if(!pixels[p+3])continue;
+  const u=(x-62)/2+y,v=y-(x-62)/2;
+  const n=.55*noise(u/19,v/19)+.28*noise(u/7,v/7)+.12*noise(u/2.5,v/2.5)+.05*hash(x,y);
+  const strength=[.22,.26,.09,.12][kind],factor=1+(n-.5)*strength;
+  for(let k=0;k<3;k++)pixels[p+k]=Math.round(pixels[p+k]*factor);
+ }
+ a.putImageData(data,0,0);
+ tileCache.set(key,pad);return pad;
 }
 land=function(){
  if(!has('terrain')||!has('nature'))return classic.land();
