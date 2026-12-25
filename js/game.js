@@ -5975,7 +5975,14 @@ function mirrorWater(p){
  if(q()===3&&p.lake||s.world.low||z<.8)return
  let {x,y}=p
  g.save();g.beginPath();g.moveTo(x-58,y);g.lineTo(x,y-28);g.lineTo(x+58,y);g.lineTo(x,y+28);g.closePath();g.clip()
- g.globalAlpha=.27
+ // Approximate Fresnel response and animated shallow-water caustics.
+ const quality=window.ICRenderer?.getQuality()||'classic';
+ if(quality!=='classic'){
+  g.globalAlpha=.12*(1-darkness());
+  g.strokeStyle='#b8efdb';g.lineWidth=.7;
+  for(let j=0;j<9;j++){g.beginPath();for(let i=0;i<=12;i++){const u=x-60+i*10,w=y-28+j*7+Math.sin(i*.8+j*1.7+t*.9)*3+Math.sin(i*1.6-j+t*.6)*2;if(i===0)g.moveTo(u,w);else g.lineTo(u,w);}g.stroke();}
+ }
+ g.globalAlpha=quality==='classic'?.27:.24+.12*Math.min(1,Math.abs(y)/Math.max(1,radius*60));
  for(let [u,w,pic] of shoreMirrors){
  if(Math.abs(u-x)>109||w>y+20||w<y-92)continue
  g.save();g.translate(u,w);g.scale(1,-.58)
