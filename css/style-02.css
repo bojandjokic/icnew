@@ -1,0 +1,41 @@
+
+#menu{--edge:7vw;--controls:clamp(320px,29vw,450px);isolation:isolate}
+#menu:before{inset:0;border:none;background:linear-gradient(0deg,#0d0d0df0,transparent 26%),linear-gradient(90deg,#100f0c99,transparent 57%);z-index:-1}
+#menu .gate{position:relative;margin:0;padding:0;width:100%;height:100%;min-height:590px;text-align:left;filter:none;animation:none}
+#menu .diadem{display:none}
+#menu .gate h1{position:absolute;top:15%;left:calc(var(--edge) - .035em);padding:0 .08em .13em 0;white-space:nowrap;font-size:min(8.1vw,13vh);line-height:1.1;background-image:linear-gradient(#fff8da 16%,#f9dfaa 60%,#c49253 90%);filter:drop-shadow(1px 3px 0 #362012) drop-shadow(0 4px 9px #000)}
+#menu .gate h1 span{display:inline}
+#menu .valley{position:absolute;left:var(--edge);top:calc(15% + min(9.6vw,15.5vh));margin:0;font-size:clamp(12px,1vw,17px);color:#ebc98d;letter-spacing:.42em}
+#menu .valley:before{display:none}
+#menu .valley:after{width:10vw;flex:auto}
+#menu .royal{position:absolute;left:var(--edge);top:52%;transform:translateY(-50%);display:grid;justify-items:start}
+#menu .royal button{display:block;background:none;border:0;box-shadow:none;transform:none;text-align:left;width:auto;min-width:0;letter-spacing:.04em;color:#f4e5c5;font-size:clamp(22px,min(2.3vw,3.6vh),40px);line-height:1.22;padding:.29em 0;margin:0;text-shadow:0 2px 4px black,0 0 12px #000;transition:color .2s,translate .2s}
+#menu .royal button:after{display:none}
+#menu .royal button:before{content:'';left:-1.86em;width:1.55em;height:.54em;font-size:inherit;opacity:0;background:linear-gradient(90deg,#f8c064,#8f4f21 26%,#ffdb85 29%,#ece6d0 35%,#a79268 72%,#fff8e3);clip-path:polygon(0 30%,8% 30%,8% 42%,25% 42%,23% 0,30% 5%,34% 29%,80% 29%,100% 50%,80% 71%,34% 71%,30% 95%,23% 100%,25% 58%,8% 58%,8% 70%,0 70%)}
+#menu .royal button:is(:hover,:focus-visible),#menu .royal:not(:hover,:focus-within) button:first-child{color:#ffcf74;translate:.22em 0}
+#menu .royal button:is(:hover,:focus-visible):before,#menu .royal:not(:hover,:focus-within) button:first-child:before{opacity:1}
+#menu .choices,#menu .settings{position:absolute;left:var(--edge);bottom:9%;width:var(--controls);gap:22px;text-align:center;margin:0}
+#menu .choices{bottom:calc(9% + 94px);font-size:13px;color:#eed6a5;letter-spacing:.16em}
+#menu .roller{background:#0d0c09b8;border:none;border-block:1px solid #c6985877;border-radius:0;box-shadow:none}
+#menu .roller .band{background:transparent;border-color:#e4bd7066}
+#menu .rotor span{background:#181613;color:#ffedc9}
+#menu .roller:after{background:linear-gradient(#080807e0,#08080785 28%,transparent 33% 67%,#08080785 72%,#080807e0)}
+#menu #languagePicker,#menu #ironMusic{position:absolute!important;top:3.6vh!important;right:auto!important;left:var(--edge)!important}
+#menu #ironMusic{left:calc(var(--edge) + 163px)!important;border-left:1px solid #be9b6377!important;padding-left:20px!important}
+#menu #languagePicker button,#menu #ironMusic{background:none!important;box-shadow:none!important;border:0;color:#e5d9c1;font:16px Georgia!important;text-shadow:0 1px 4px black;transform:none;padding:7px 6px!important}
+#menu #languagePicker button:first-child{padding-left:0!important}
+#menu #languagePicker button[aria-pressed=true]{color:#ffdc92;border-bottom:1px solid #e9b759}
+#menu #languagePicker button:hover,#menu #ironMusic:hover{color:white}
+#menu .signature{position:absolute;bottom:4%;right:3%;font-size:16px}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+#menu{--edge:9vw;--controls:min(82vw,400px);background-position:65% center}
+#menu:before{background:linear-gradient(90deg,#090908c9,transparent 95%),linear-gradient(0deg,#090805f2,transparent 55%)}
+#menu .gate h1{font-size:min(14vw,11vh)}
+#menu .valley{top:calc(15% + min(17vw,14vh))}
+#menu .royal{top:49%;left:14vw}
+#menu .royal button{font-size:clamp(20px,3.6vh,31px)}
+#menu .signature{font-size:13px;bottom:2%;right:6%}
+#menu .choices{letter-spacing:.07em;font-size:11px}
+#menu .settings,#menu .choices{gap:10px}
+}
+@media(max-height:589px){#menu .signature{position:absolute;top:565px;bottom:auto}#menu .royal button{font-size:20px}}

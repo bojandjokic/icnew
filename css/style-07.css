@@ -1,0 +1,33 @@
+
+#codeBox{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#080a10bd;padding:16px}
+#codeBox[hidden]{display:none}
+#codeForm{width:min(410px,100%);max-height:90vh;overflow:auto;padding:20px;background:linear-gradient(135deg,#3b3026,#181717);border:4px double #dcb370;box-shadow:0 10px 45px #000b}
+#codeForm input{width:100%;font:18px Georgia;background:#131516;color:#ffe7bb;border:1px solid #ba965f;padding:10px;text-transform:uppercase}
+#codeForm button{margin:3px 0}
+#codeOptions button{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center}
+#codeOptions small{font-size:12px}
+#codeForm footer{all:unset;display:flex;gap:8px;margin-top:10px}
+#codeForm footer button{flex:1}
+#codeMsg{color:#ffca84;margin:8px 0;font-size:14px}
+footer{max-width:98vw;overflow-x:auto}#panel progress{accent-color:#c6a259}#panel svg{display:block;margin:5px 0 10px}#menu{overflow-y:auto}.choices button{position:fixed;right:24px;top:22px;padding:6px 11px;z-index:5}#nav{display:flex;max-width:98vw;scrollbar-width:thin}#nav[hidden]{display:none}#nav button{flex:none}@media(max-width:1300px){#nav button{padding:7px 6px;font-size:14px}#nav button .seal{margin-right:3px}}#provDlg{position:fixed;width:min(810px,96vw);max-height:90vh;margin:auto;background:linear-gradient(135deg,#352920,#151c1c);color:#f5e1b8;border:3px double #be944e;border-radius:8px;padding:20px;box-shadow:0 25px 90px #000;font:16px/1.45 Georgia}
+#provDlg::backdrop{background:#101518aa}
+#provDlg section{position:static;transform:none;overflow:visible;text-align:left;display:block;width:auto;max-height:none;background:#19171490;border:1px solid #85693f;padding:12px;margin:12px 0;box-shadow:none}
+#provDlg button{display:inline-block;width:auto;margin:4px 4px 4px 0;padding:8px 13px;vertical-align:middle;text-align:center;min-height:38px}
+#provDlg button.on{background:#255a49;border-color:#aed8aa;color:white}
+#provDlg button.on:before{content:'✓ '}
+#provDlg button:disabled{filter:grayscale(1);opacity:.5;cursor:default}
+#provDlg h2,#provDlg h3{margin:5px 0;color:#ffd78d}
+#provDlg p{margin:8px 0}
+#provDlg .townTop,#provDlg .townStock{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#provDlg .townTop h2{flex:1}
+#provDlg .townStock span{background:#121515;padding:6px 10px;border-radius:5px}
+#provDlg .townGrid,#provDlg .townLots{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:6px}
+#provDlg .townGrid{grid-template-columns:1fr 1fr}
+#provDlg input,#provDlg select{background:#171614;color:#ffedc7;border:1px solid #ae8952;padding:9px;font:16px Georgia}
+#provDlg select{width:100%;display:block;margin-top:5px}
+#provDlg input[type=checkbox]{width:18px;height:18px}
+#provDlg progress{display:block;width:100%;accent-color:#81af76}
+#provDlg img.crest{float:none;display:inline-block;vertical-align:middle;width:46px;height:46px}
+#provDlg #townErr,#provDlg #routeError{color:#ffba94}
+#provDlg .provinceScene{display:grid;grid-template-columns:60% 40%;align-items:center;background:radial-gradient(ellipse at 30%,#544e35,#161e1d);margin:10px 0;padding:6px;border:1px solid #775a39}#provDlg .provinceScene>div{max-height:165px;overflow-y:auto}#provDlg .provinceScene svg{width:100%;max-height:210px}#provDlg .townGrid label{min-width:0}#provDlg .townLots button{line-height:1.5}#provDlg .townLots small{font-size:13px}#provDlg .townGrid input[type=checkbox]{accent-color:#60976a}
+@media(max-width:600px){#provDlg{padding:10px;font-size:14px}#provDlg button{font-size:14px}#provDlg .townLots{grid-template-columns:1fr 1fr}#provDlg .provinceScene{grid-template-columns:1fr}#provDlg .provinceScene>div{max-height:84px}}
