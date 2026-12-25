@@ -1,0 +1,28 @@
+name: Import pinned Living Kingdom baseline
+on:
+  push:
+    paths:
+      - '.github/workflows/import-baseline.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f index.html; then echo "Baseline already present; refusing overwrite"; exit 0; fi
+          git clone --no-checkout https://github.com/bojandjokic/ic2livingkingdom.git "$RUNNER_TEMP/baseline"
+          git -C "$RUNNER_TEMP/baseline" archive af12cd9581bd48cb49a541d42fc81c9d05880b79 | tar -x -C "$RUNNER_TEMP/baseline"
+          rsync -a --exclude=.git --exclude=.github "$RUNNER_TEMP/baseline/" ./
+          mkdir -p docs/upstream-workflows
+          cp "$RUNNER_TEMP/baseline/.github/workflows/"* docs/upstream-workflows/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Phase 1: import pinned Living Kingdom source and assets"
+          git push origin HEAD:main
