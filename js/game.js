@@ -1452,7 +1452,7 @@ if(c.width!=Math.round(innerWidth*screenDensity())||c.height!=Math.round(innerHe
 g.setTransform(screenDensity(),0,0,screenDensity(),0,0);rect('#233733',0,0,innerWidth,innerHeight)
 g.translate(innerWidth*($('menu').hidden?.43:.65)+X,innerHeight*.53+Y);let scale=$('menu').hidden?z:1.52;g.scale(scale,scale)
 if(season!=q())land()
-drawRegion(terrain);bankImages()
+window.ICRenderer?.begin()||drawRegion(terrain);bankImages()
 for(let p of tiles)if(p.k=='river'&&!offMap(p.x,p.y))for(let a=0;a<5;a++){
 let f=(t*.32+a*.2)%1
 oval('#d7fff880',p.x+Math.sin(a*23+p.y)*23+f*14,p.y+a*6-12,Math.sin(f*Math.PI)*7,.7)}
@@ -1472,10 +1472,9 @@ stack(b,list);if(s.cool.revolt>s.day||k==3&&fieldPaused115(b)||k==19&&q()==3&&sh
 currentWorker=null;surveyArt(list);wildlife(list);youngTrees(list);messengers(list);currentWorker=null;walk98(list);worldLife(list,night);birds(list);
 if(s.encounter&&!s.encounter.dragon)raid(list)
 visibleForest(list);
-list.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]())
-lights(night);if(tab===7&&s.build[selected]&&sel<0)heading93(s.build[selected]);if(s.encounter?.dragon)raid();drawMini();if(hover&&sel>=0&&valid(hover)){g.save();g.globalAlpha=.64;let lot=[hover.i,hover.j,sel];lot[20]=pose93;poseArt93(lot,()=>building(lot));g.restore();heading93(lot)}
+list.sort((a,b)=>a[0]-b[0]);const gpu=window.ICRenderer?.capture(list);if(!gpu){list.forEach(a=>a[1]());lights(night)}if(tab===7&&s.build[selected]&&sel<0)heading93(s.build[selected]);if(s.encounter?.dragon)raid();drawMini();if(hover&&sel>=0&&valid(hover)){g.save();g.globalAlpha=.64;let lot=[hover.i,hover.j,sel];lot[20]=pose93;poseArt93(lot,()=>building(lot));g.restore();heading93(lot)}
 if(s.storm){g.setTransform(screenDensity(),0,0,screenDensity(),0,0);rect('#12274055',0,0,innerWidth,innerHeight);for(let i=0;i<(s.world.low?85:350);i++)rect('#ffffff77',(i*293+t*70)%innerWidth,(i*43+t*420)%innerHeight,2,q()==3?3:10)}
-showNeeds97();framePop=0;window.LivingNavigation?.finishFrame();requestAnimationFrame(frame)}
+showNeeds97();window.ICRenderer?.end();framePop=0;window.LivingNavigation?.finishFrame();requestAnimationFrame(frame)}
 function mountainStone(p){return p.peak&&!p.ore&&!p.vein&&s.mod[[p.i,p.j]]!==0}
 function valid(p){return p&&!wagons113.some(pos=>cell113(pos).join()===p.i+','+p.j)&&(sel!==81||shore(p))&&!s.world.walls[[p.i,p.j]]&&(sel!=48||shore(p))&&(sel<56||sel>=58||tier()==5)&&(sel!=58||!p.vein&&riverAt(p))&&(![65,67].includes(sel)||shore(p))&&(!p.peak||sel==2&&mountainStone(p))&&!p.site&&p.k!='wood'&&p.k!='river'&&owns(p.i,p.j)&&(ore[sel]?p.ore==sel||sel==2&&mountainStone(p):!p.ore)&&(![17,18].includes(sel)||woods(p))&&(sel!=19||shore(p))&&!s.build.some(b=>b[0]==p.i&&b[1]==p.j)}
 function locate(e){let x=(e.clientX-innerWidth*.43-X)/z/120,y=(e.clientY-innerHeight*.53-Y)/z/60;return tiles.find(p=>p.i==Math.round(x+y)&&p.j==Math.round(y-x))}
